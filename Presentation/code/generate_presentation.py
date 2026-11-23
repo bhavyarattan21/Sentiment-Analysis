@@ -155,6 +155,18 @@ def create_deck():
     fp2.text = "Faculty Mentor: Mr. Kavish   |   Developed Model: Sentiview AI"
     fp2.font.size = Pt(12)
     fp2.font.color.rgb = EMERALD
+    fp2.space_after = Pt(2)
+
+    fp3 = ftf.add_paragraph()
+    fp3.text = "Live Working Demonstration Video: "
+    fp3.font.size = Pt(11)
+    fp3.font.bold = True
+    fp3.font.color.rgb = RGBColor(147, 197, 253)
+    r_fp3 = fp3.add_run()
+    r_fp3.text = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
+    r_fp3.font.size = Pt(10)
+    r_fp3.font.color.rgb = WHITE
+    r_fp3.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
 
     # ==================== SLIDE 2: Executive Summary ====================
     s2 = prs.slides.add_slide(blank_layout)
@@ -569,7 +581,20 @@ def create_deck():
         p.text = f"• {pt}"
         p.font.size = Pt(12)
         p.font.color.rgb = SLATE
-        p.space_after = Pt(6)
+        p.space_after = Pt(5)
+
+    p_vid = tf10a.add_paragraph()
+    p_vid.space_before = Pt(6)
+    p_vid.text = "🎥 Live Working Video: "
+    p_vid.font.bold = True
+    p_vid.font.size = Pt(11)
+    p_vid.font.color.rgb = BLUE
+    r_vid = p_vid.add_run()
+    r_vid.text = "Watch on Google Drive (Click Here)"
+    r_vid.font.bold = True
+    r_vid.font.size = Pt(11)
+    r_vid.font.color.rgb = RGBColor(37, 99, 235)
+    r_vid.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
 
     gui_infographic = os.path.join(analysis_dir, "gui_features_infographic.png")
     if os.path.exists(gui_infographic):
@@ -629,6 +654,19 @@ def create_deck():
         pc11_b.text = "Features clean telemetry sidebar, course metadata (ENSP302), quick demo presets, and full responsive dark layout."
         pc11_b.font.size = Pt(10.5)
         pc11_b.font.color.rgb = SLATE
+
+        pc11_link = tf_c11.add_paragraph()
+        pc11_link.space_before = Pt(3)
+        pc11_link.text = "▶ Live Working Video Demo: "
+        pc11_link.font.bold = True
+        pc11_link.font.size = Pt(10)
+        pc11_link.font.color.rgb = RGBColor(16, 185, 129)
+        r_link = pc11_link.add_run()
+        r_link.text = "Google Drive Working Video (Click to Watch)"
+        r_link.font.bold = True
+        r_link.font.size = Pt(10)
+        r_link.font.color.rgb = BLUE
+        r_link.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
 
     # ==================== SLIDE 12: Live Working - Real-Time Inference & Explainability ====================
     s12 = prs.slides.add_slide(blank_layout)
@@ -873,6 +911,7 @@ def create_deck():
         "Complete End-to-End Success: Successfully developed a production-ready NLP application fulfilling all 10 Capstone stages.",
         "Significance of Preprocessing: Feature quality and negation retention proved more critical than model complexity alone.",
         "Interactive Deployment: Streamlit bridges the gap between raw machine learning models and end-user accessibility.",
+        "Live Video Demonstration: Full operational workflow recorded and available on Google Drive.",
         "GitHub & Presentation Ready: Fully documented codebase, serialized artifacts, reproducible notebooks, and presentation deck."
     ]
     for pt in pts17a:

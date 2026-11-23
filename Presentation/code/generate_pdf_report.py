@@ -154,7 +154,8 @@ def build_pdf():
                 "<b>Faculty Mentor:</b> Mr. Kavish<br/>"
                 "<b>Developed System:</b> Sentiview AI (Multi-Domain Sentiment Engine)<br/>"
                 "<b>Core Architecture:</b> Adaptive Hybrid TF-IDF + Sentiment Priors<br/>"
-                "<b>Web Interface:</b> Interactive Streamlit Application (Port 8501)",
+                "<b>Web Interface:</b> Interactive Streamlit Application (Port 8501)<br/>"
+                "<b>Working Video Demo:</b> <a href='https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing' color='#2563eb'><u>Google Drive Link</u></a>",
                 body_style
             )
         ]
@@ -293,7 +294,7 @@ def build_pdf():
     # ==================== SECTION 7: LIVE APPLICATION WORKING VERIFICATION ====================
     story.append(Paragraph("7. Live Working Demonstration & Verification Showcase", h1_style))
     story.append(Paragraph(
-        "Below are actual operational screenshots captured from the running Sentiview AI Streamlit application (http://localhost:8501), verifying live single-text inference, batch CSV scoring across 400 reviews, and in-app empirical benchmarks:",
+        "Below are actual operational screenshots captured from the running Sentiview AI Streamlit application (http://localhost:8501), verifying live single-text inference, batch CSV scoring across 400 reviews, and in-app empirical benchmarks. A complete live screen recording is available on Google Drive: <a href='https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing' color='#2563eb'><u>Watch Working Video Demonstration</u></a>.",
         body_style
     ))
 

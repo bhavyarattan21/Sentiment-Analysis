@@ -103,12 +103,14 @@ NLP  PROJECT/
 │   │   ├── 04_batch_analytics_distribution.png # Batch analytics & sentiment distribution
 │   │   └── 05_model_analytics_benchmark.jpg   # In-app benchmark matrix & KPI cards
 │   ├── code/                                  # Build and report automation scripts
-│   │   ├── generate_presentation.py           # 17-slide PPT deck generator
+│   │   ├── generate_presentation.py           # 17-slide PPT deck generator (includes Drive video link)
 │   │   ├── generate_pdf_report.py             # Visual Dossier PDF report generator
+│   │   ├── generate_working_showcase_pdf.py   # Dedicated Web App Working Showcase PDF generator
 │   │   └── generate_visuals.py                # Visual asset generation script
 │   └── presentation/                          # Final compiled deliverables
 │       ├── NLP_Capstone_Presentation.pptx     # 17-slide widescreen presentation deck
-│       └── NLP_Capstone_Project_Visual_Dossier.pdf # Comprehensive 14-page visual dossier
+│       ├── NLP_Capstone_Project_Visual_Dossier.pdf # Comprehensive 14-page visual dossier
+│       └── Sentiview_AI_Web_App_Working_Showcase.pdf # Dedicated 5-page live working screenshot showcase
 ├── requirements.txt                           # Root requirements
 └── README.md                                  # Global project documentation
 ```
