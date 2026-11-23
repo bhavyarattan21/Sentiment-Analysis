@@ -154,6 +154,7 @@ def build_showcase_pdf():
                 "<b>Class:</b> BCA (AI & Data Science) &bull; Section B<br/>"
                 "<b>Faculty Mentor:</b> Mr. Kavish<br/>"
                 "<b>Application Localhost:</b> http://localhost:8501<br/>"
+                "<b>GitHub Repository:</b> <a href='https://github.com/bhavyarattan21/Sentiment-Analysis' color='#2563eb'><u>bhavyarattan21/Sentiment-Analysis</u></a><br/>"
                 f"<b>Working Video (Drive):</b> <a href='{drive_link}' color='#2563eb'><u>Click to Watch Video</u></a>",
                 body_style
             )

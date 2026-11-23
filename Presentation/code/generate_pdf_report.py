@@ -155,6 +155,7 @@ def build_pdf():
                 "<b>Developed System:</b> Sentiview AI (Multi-Domain Sentiment Engine)<br/>"
                 "<b>Core Architecture:</b> Adaptive Hybrid TF-IDF + Sentiment Priors<br/>"
                 "<b>Web Interface:</b> Interactive Streamlit Application (Port 8501)<br/>"
+                "<b>GitHub Repository:</b> <a href='https://github.com/bhavyarattan21/Sentiment-Analysis' color='#2563eb'><u>bhavyarattan21/Sentiment-Analysis</u></a><br/>"
                 "<b>Working Video Demo:</b> <a href='https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing' color='#2563eb'><u>Google Drive Link</u></a>",
                 body_style
             )

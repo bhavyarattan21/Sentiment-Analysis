@@ -96,9 +96,9 @@ def create_deck():
     p2.font.size = Pt(14)
     p2.font.color.rgb = RGBColor(203, 213, 225)
 
-    card_meta = add_card(s1, Inches(1.0), Inches(3.3), Inches(11.33), Inches(3.7), bg_color=RGBColor(30, 41, 59), border_color=BLUE)
+    card_meta = add_card(s1, Inches(1.0), Inches(3.2), Inches(11.33), Inches(4.0), bg_color=RGBColor(30, 41, 59), border_color=BLUE)
     
-    mbox = s1.shapes.add_textbox(Inches(1.3), Inches(3.45), Inches(10.7), Inches(0.5))
+    mbox = s1.shapes.add_textbox(Inches(1.3), Inches(3.35), Inches(10.7), Inches(0.4))
     mtf = mbox.text_frame
     mtf.word_wrap = True
     mp0 = mtf.paragraphs[0]
@@ -107,7 +107,7 @@ def create_deck():
     mp0.font.bold = True
     mp0.font.color.rgb = BLUE
 
-    sbox_left = s1.shapes.add_textbox(Inches(1.4), Inches(4.0), Inches(5.2), Inches(1.8))
+    sbox_left = s1.shapes.add_textbox(Inches(1.4), Inches(3.8), Inches(5.2), Inches(1.5))
     ltf = sbox_left.text_frame
     ltf.word_wrap = True
     lp1 = ltf.paragraphs[0]
@@ -115,20 +115,20 @@ def create_deck():
     lp1.font.size = Pt(13)
     lp1.font.bold = True
     lp1.font.color.rgb = WHITE
-    lp1.space_after = Pt(6)
+    lp1.space_after = Pt(5)
     lp2 = ltf.add_paragraph()
     lp2.text = "• Sagar Panwar  (Roll No: 2401201002) — Section B"
     lp2.font.size = Pt(13)
     lp2.font.bold = True
     lp2.font.color.rgb = WHITE
-    lp2.space_after = Pt(6)
+    lp2.space_after = Pt(5)
     lp3 = ltf.add_paragraph()
     lp3.text = "• Anurag Anand  (Roll No: 2401201003) — Section B"
     lp3.font.size = Pt(13)
     lp3.font.bold = True
     lp3.font.color.rgb = WHITE
 
-    sbox_right = s1.shapes.add_textbox(Inches(6.8), Inches(4.0), Inches(5.2), Inches(1.8))
+    sbox_right = s1.shapes.add_textbox(Inches(6.8), Inches(3.8), Inches(5.2), Inches(1.5))
     rtf = sbox_right.text_frame
     rtf.word_wrap = True
     rp1 = rtf.paragraphs[0]
@@ -136,37 +136,63 @@ def create_deck():
     rp1.font.size = Pt(13)
     rp1.font.bold = True
     rp1.font.color.rgb = WHITE
-    rp1.space_after = Pt(6)
+    rp1.space_after = Pt(5)
     rp2 = rtf.add_paragraph()
     rp2.text = "• Ved Prakash  (Roll No: 2401201008) — Section B"
     rp2.font.size = Pt(13)
     rp2.font.bold = True
     rp2.font.color.rgb = WHITE
 
-    fbox = s1.shapes.add_textbox(Inches(1.4), Inches(5.9), Inches(10.5), Inches(0.9))
+    fbox = s1.shapes.add_textbox(Inches(1.4), Inches(5.4), Inches(10.5), Inches(0.65))
     ftf = fbox.text_frame
     ftf.word_wrap = True
     fp1 = ftf.paragraphs[0]
     fp1.text = "Programme: BCA (Artificial Intelligence & Data Science)   |   Section: B   |   Course: NLP (ENSP302)"
-    fp1.font.size = Pt(12)
+    fp1.font.size = Pt(11.5)
     fp1.font.color.rgb = RGBColor(226, 232, 240)
-    fp1.space_after = Pt(3)
+    fp1.space_after = Pt(2)
     fp2 = ftf.add_paragraph()
     fp2.text = "Faculty Mentor: Mr. Kavish   |   Developed Model: Sentiview AI"
-    fp2.font.size = Pt(12)
+    fp2.font.size = Pt(11.5)
     fp2.font.color.rgb = EMERALD
-    fp2.space_after = Pt(2)
 
-    fp3 = ftf.add_paragraph()
-    fp3.text = "Live Working Demonstration Video: "
-    fp3.font.size = Pt(11)
-    fp3.font.bold = True
-    fp3.font.color.rgb = RGBColor(147, 197, 253)
-    r_fp3 = fp3.add_run()
-    r_fp3.text = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
-    r_fp3.font.size = Pt(10)
-    r_fp3.font.color.rgb = WHITE
-    r_fp3.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
+    # Left Banner: GitHub Repository Link
+    add_card(s1, Inches(1.3), Inches(6.15), Inches(5.3), Inches(0.85), bg_color=RGBColor(15, 23, 42), border_color=BLUE)
+    gbox = s1.shapes.add_textbox(Inches(1.4), Inches(6.2), Inches(5.1), Inches(0.75))
+    gtf = gbox.text_frame
+    gtf.word_wrap = True
+    gp1 = gtf.paragraphs[0]
+    gp1.text = "🔗 GITHUB REPOSITORY (OPEN SOURCE):"
+    gp1.font.size = Pt(10.5)
+    gp1.font.bold = True
+    gp1.font.color.rgb = BLUE
+    gp1.space_after = Pt(2)
+    gp2 = gtf.add_paragraph()
+    gr2 = gp2.add_run()
+    gr2.text = "https://github.com/bhavyarattan21/Sentiment-Analysis"
+    gr2.font.size = Pt(9)
+    gr2.font.bold = True
+    gr2.font.color.rgb = WHITE
+    gr2.hyperlink.address = "https://github.com/bhavyarattan21/Sentiment-Analysis"
+
+    # Right Banner: Google Drive Working Video Demo Link
+    add_card(s1, Inches(6.8), Inches(6.15), Inches(5.3), Inches(0.85), bg_color=RGBColor(15, 23, 42), border_color=EMERALD)
+    vbox = s1.shapes.add_textbox(Inches(6.9), Inches(6.2), Inches(5.1), Inches(0.75))
+    vtf = vbox.text_frame
+    vtf.word_wrap = True
+    vp1 = vtf.paragraphs[0]
+    vp1.text = "🎥 LIVE WORKING VIDEO (GOOGLE DRIVE):"
+    vp1.font.size = Pt(10.5)
+    vp1.font.bold = True
+    vp1.font.color.rgb = EMERALD
+    vp1.space_after = Pt(2)
+    vp2 = vtf.add_paragraph()
+    vr2 = vp2.add_run()
+    vr2.text = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
+    vr2.font.size = Pt(8.5)
+    vr2.font.bold = True
+    vr2.font.color.rgb = WHITE
+    vr2.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
 
     # ==================== SLIDE 2: Executive Summary ====================
     s2 = prs.slides.add_slide(blank_layout)
@@ -837,53 +863,67 @@ def create_deck():
         pc15_b.font.size = Pt(10.5)
         pc15_b.font.color.rgb = SLATE
 
-    # ==================== SLIDE 16: Live Video Demonstration Proof ====================
+    # ==================== SLIDE 16: Live Video & GitHub Repository Proof ====================
     s16 = prs.slides.add_slide(blank_layout)
-    add_header(s16, "Live Working Video Demonstration: Sentiview AI in Action", "OFFICIAL VIDEO PROOF & SYSTEM DEFENSE")
+    add_header(s16, "Live Working Video & GitHub Codebase Verification", "OFFICIAL VERIFICATION & SYSTEM DEFENSE")
 
     add_card(s16, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=WHITE, border_color=BLUE)
-    b16a = s16.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    b16a = s16.shapes.add_textbox(Inches(1.0), Inches(1.95), Inches(5.2), Inches(4.5))
     tf16a = b16a.text_frame
     tf16a.word_wrap = True
 
     p = tf16a.paragraphs[0]
-    p.text = "Google Drive Video Demonstration"
+    p.text = "Official Project Deliverables"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = NAVY
-    p.space_after = Pt(8)
+    p.space_after = Pt(6)
 
-    p_vdesc = tf16a.add_paragraph()
-    p_vdesc.text = "A complete screen recording verifying the live execution of all 10 project stages in the Sentiview AI Streamlit application has been recorded and uploaded to Google Drive for evaluation and grading:"
-    p_vdesc.font.size = Pt(12)
-    p_vdesc.font.color.rgb = SLATE
-    p_vdesc.space_after = Pt(12)
-
-    # Big Clickable Link Box
-    add_card(s16, Inches(1.1), Inches(3.6), Inches(5.0), Inches(1.4), bg_color=RGBColor(15, 23, 42), border_color=EMERALD)
-    b_link = s16.shapes.add_textbox(Inches(1.2), Inches(3.7), Inches(4.8), Inches(1.2))
+    # 1. Drive Video Box
+    add_card(s16, Inches(1.0), Inches(2.6), Inches(5.2), Inches(1.75), bg_color=RGBColor(15, 23, 42), border_color=EMERALD)
+    b_link = s16.shapes.add_textbox(Inches(1.1), Inches(2.65), Inches(5.0), Inches(1.6))
     tf_link = b_link.text_frame
     tf_link.word_wrap = True
     pl1 = tf_link.paragraphs[0]
-    pl1.text = "▶ CLICK HERE TO WATCH VIDEO DEMO:"
-    pl1.font.size = Pt(11.5)
+    pl1.text = "🎥 1. LIVE WORKING VIDEO DEMO (GOOGLE DRIVE):"
+    pl1.font.size = Pt(11)
     pl1.font.bold = True
     pl1.font.color.rgb = EMERALD
-    pl1.space_after = Pt(4)
+    pl1.space_after = Pt(2)
     pl2 = tf_link.add_paragraph()
     r_pl2 = pl2.add_run()
     r_pl2.text = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
-    r_pl2.font.size = Pt(9.5)
+    r_pl2.font.size = Pt(8.5)
     r_pl2.font.bold = True
     r_pl2.font.color.rgb = WHITE
     r_pl2.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
+    pl3 = tf_link.add_paragraph()
+    pl3.text = "Features full screen recording of live predictions, batch CSV scoring, and model benchmarks."
+    pl3.font.size = Pt(9)
+    pl3.font.color.rgb = RGBColor(203, 213, 225)
 
-    p_note_vid = tf16a.add_paragraph()
-    p_note_vid.space_before = Pt(80)
-    p_note_vid.text = "Direct Link: Google Drive cloud-hosted video playable in any web browser."
-    p_note_vid.font.size = Pt(10.5)
-    p_note_vid.font.italic = True
-    p_note_vid.font.color.rgb = SLATE
+    # 2. GitHub Repo Box
+    add_card(s16, Inches(1.0), Inches(4.55), Inches(5.2), Inches(1.85), bg_color=RGBColor(15, 23, 42), border_color=BLUE)
+    b_gh = s16.shapes.add_textbox(Inches(1.1), Inches(4.6), Inches(5.0), Inches(1.7))
+    tf_gh = b_gh.text_frame
+    tf_gh.word_wrap = True
+    pgh1 = tf_gh.paragraphs[0]
+    pgh1.text = "🔗 2. OFFICIAL GITHUB REPOSITORY (OPEN SOURCE):"
+    pgh1.font.size = Pt(11)
+    pgh1.font.bold = True
+    pgh1.font.color.rgb = BLUE
+    pgh1.space_after = Pt(2)
+    pgh2 = tf_gh.add_paragraph()
+    r_gh = pgh2.add_run()
+    r_gh.text = "https://github.com/bhavyarattan21/Sentiment-Analysis"
+    r_gh.font.size = Pt(9.5)
+    r_gh.font.bold = True
+    r_gh.font.color.rgb = WHITE
+    r_gh.hyperlink.address = "https://github.com/bhavyarattan21/Sentiment-Analysis"
+    pgh3 = tf_gh.add_paragraph()
+    pgh3.text = "Contains complete clean code, trained models (.pkl), datasets, and documentation."
+    pgh3.font.size = Pt(9)
+    pgh3.font.color.rgb = RGBColor(203, 213, 225)
 
     add_card(s16, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
     b16b = s16.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
@@ -987,7 +1027,7 @@ def create_deck():
         "Significance of Preprocessing: Feature quality and negation retention proved more critical than model complexity alone.",
         "Interactive Deployment: Streamlit bridges the gap between raw machine learning models and end-user accessibility.",
         "Live Video Demonstration: Full operational workflow recorded and available on Google Drive.",
-        "GitHub & Presentation Ready: Fully documented codebase, serialized artifacts, reproducible notebooks, and presentation deck."
+        "GitHub Open-Source Repository: Published at https://github.com/bhavyarattan21/Sentiment-Analysis with full documentation, artifacts, and notebooks."
     ]
     for pt in pts18a:
         p = tf18a.add_paragraph()
