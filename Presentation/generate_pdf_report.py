@@ -265,16 +265,60 @@ def build_pdf():
     story.append(Paragraph("• <b>Tab 2 &mdash; Batch CSV Intelligence:</b> Multi-review processing via CSV upload, displaying sentiment distribution pie charts, aggregate metric cards, and instant download of annotated prediction files.", bullet_style))
     story.append(Paragraph("• <b>Tab 3 &mdash; Model Analytics & Benchmark:</b> 4 KPI summary cards (Accuracy, Precision, Recall, F1), complete 4-model comparison matrix, interactive confusion matrix, and EDA charts.", bullet_style))
     story.append(Paragraph("• <b>Tab 4 &mdash; Capstone Methodology:</b> Complete 10-stage technical cards detailing algorithms, formulas, parameters, and design decisions.", bullet_style))
-    story.append(Paragraph("• <b>Telemetry Sidebar:</b> Displays live engine health, preprocessor status, TF-IDF dimensions (5,000 max features), inference latency (&lt;5ms), and 4 model performance metrics.", bullet_style))
+    story.append(Paragraph("• <b>Telemetry Sidebar:</b> Displays live engine health, preprocessor status, TF-IDF dimensions (5,000 max features), inference latency (&lt;15ms), and 4 model performance metrics.", bullet_style))
 
     if os.path.exists(img_gui):
         story.append(Image(img_gui, width=515, height=275))
         story.append(Paragraph("Figure 5: Streamlit Web GUI Functional Architecture and Module Breakdown", caption_style))
 
-    story.append(Spacer(1, 8))
+    # Screenshots
+    shots_dir = os.path.join(img_dir, "screenshots")
+    img_w1 = os.path.join(shots_dir, "01_live_predictor_input.png")
+    img_w2 = os.path.join(shots_dir, "02_live_prediction_results.png")
+    img_w3 = os.path.join(shots_dir, "03_batch_dataset_upload.jpg")
+    img_w4 = os.path.join(shots_dir, "04_batch_analytics_distribution.png")
+    img_w5 = os.path.join(shots_dir, "05_model_analytics_benchmark.jpg")
 
-    # ==================== SECTION 7: 10-STAGE METHODOLOGY MATRIX ====================
-    story.append(Paragraph("7. 10-Stage Capstone Methodology Reference Matrix", h1_style))
+    story.append(PageBreak())
+
+    # ==================== SECTION 7: LIVE APPLICATION WORKING VERIFICATION ====================
+    story.append(Paragraph("7. Live Working Demonstration & Verification Showcase", h1_style))
+    story.append(Paragraph(
+        "Below are actual operational screenshots captured from the running Sentiview AI Streamlit application (http://localhost:8501), verifying live single-text inference, batch CSV scoring across 400 reviews, and in-app empirical benchmarks:",
+        body_style
+    ))
+
+    if os.path.exists(img_w1):
+        story.append(Paragraph("<b>A. Live Single Review Input & Telemetry:</b>", h2_style))
+        story.append(Image(img_w1, width=515, height=232))
+        story.append(Paragraph("Figure 6: Live Predictor Interface with Telemetry Sidebar and Quick-Load Presets", caption_style))
+
+    if os.path.exists(img_w2):
+        story.append(Paragraph("<b>B. Live Prediction Output, Probability Distribution & Keyword Explainability:</b>", h2_style))
+        story.append(Image(img_w2, width=515, height=292))
+        story.append(Paragraph("Figure 7: Real-Time Sentiment Outcome ('The movie was amazing' &rarr; POSITIVE, 55.92% Confidence, Probability Bar Chart, Preprocessed Tokens, and Top TF-IDF Keywords)", caption_style))
+
+    story.append(PageBreak())
+
+    if os.path.exists(img_w3):
+        story.append(Paragraph("<b>C. Batch Dataset File Ingestion & 400-Row Pre-Run Preview:</b>", h2_style))
+        story.append(Image(img_w3, width=515, height=230))
+        story.append(Paragraph("Figure 8: Batch File Analysis Tab Ingesting 1.4MB CSV with 400 Reviews Preview", caption_style))
+
+    if os.path.exists(img_w4):
+        story.append(Paragraph("<b>D. Batch Classification Results, Sentiment Proportions & Export:</b>", h2_style))
+        story.append(Image(img_w4, width=515, height=228))
+        story.append(Paragraph("Figure 9: Batch Scoring Analytics (268 Pos, 51 Neg, 81 Neutral) with Bar Chart & Download CSV Report", caption_style))
+
+    if os.path.exists(img_w5):
+        story.append(Paragraph("<b>E. In-App Performance Benchmark Audit (Tab 3):</b>", h2_style))
+        story.append(Image(img_w5, width=515, height=230))
+        story.append(Paragraph("Figure 10: In-App 4-Model Comparative Benchmark Matrix & Top KPI Cards on 720 Hold-Out Test Samples", caption_style))
+
+    story.append(PageBreak())
+
+    # ==================== SECTION 8: 10-STAGE METHODOLOGY MATRIX ====================
+    story.append(Paragraph("8. 10-Stage Capstone Methodology Reference Matrix", h1_style))
     matrix_data = [
         ["Stage", "Lifecycle Phase", "Implementation Details in Sentiview AI", "Artifact / Verification"],
         ["01", "Problem Formulation", "Identified manual sentiment classification bottleneck; defined 3-class target space.", "System Specs & Scope"],
@@ -304,10 +348,10 @@ def build_pdf():
 
     story.append(PageBreak())
 
-    # ==================== SECTION 8: COMPLETE PPT SLIDE GUIDE ====================
-    story.append(Paragraph("8. Complete Slide-by-Slide PowerPoint (PPT) Content Guide", h1_style))
+    # ==================== SECTION 9: COMPLETE PPT SLIDE GUIDE ====================
+    story.append(Paragraph("9. Complete Slide-by-Slide PowerPoint (PPT) Content Guide (17 Slides)", h1_style))
     story.append(Paragraph(
-        "The following structured content corresponds directly to the official 12-slide presentation deck (NLP_Capstone_Presentation.pptx). Use these exact speaking points for your capstone presentation defense:",
+        "The following structured content corresponds directly to the official 17-slide presentation deck (NLP_Capstone_Presentation.pptx / NLP_Capstone_Presentation_SectionB.pptx). Use these exact speaking points for your capstone presentation defense:",
         body_style
     ))
 
@@ -371,21 +415,47 @@ def build_pdf():
             "Probability Calibration: Generates smooth, realistic confidence scores suitable for live user applications.",
             "Artifact Export: Model and TF-IDF vectorizer serialized to .pkl for zero-latency inference."
         ]),
-        ("Slide 10: GUI Development (Streamlit Application)", [
-            "Interactive Predictor: Text input box with 1-click preset buttons for cinema, product, and neutral reviews.",
-            "Visual Sentiment Badges: Color-coded POSITIVE (Green), NEGATIVE (Red), and NEUTRAL (Amber) indicators.",
-            "Confidence Meter: Dynamic gauge bar and 3-class probability distribution charts.",
-            "Explainable AI (XAI): Highlights top TF-IDF words influencing the model's decision.",
-            "Batch CSV Analysis: Upload CSV files, run bulk scoring, view distribution charts, and download reports."
+        ("Slide 10: GUI Architecture: Sentiview AI Streamlit Application", [
+            "Multi-Tab Navigation: 4 specialized modules covering Live Predictor, Batch Ingestion, Model Analytics, and Capstone Methodology.",
+            "Clean System Telemetry: Sidebar surfaces live engine health, 5,000 N-gram feature count, <15ms latency, and 4 benchmark KPIs.",
+            "Adaptive Dark/Light Mode: Responsive modern interface built using Streamlit.",
+            "Transparent NLP Pipeline: Displays raw text, cleaned tokens, class probabilities, and XAI feature attributions in real time."
         ]),
-        ("Slide 11: Challenges Solved & System Limitations", [
+        ("Slide 11: Live Working Demo: Single Review Predictor & Presets (Tab 1)", [
+            "Demonstration 1: Live user testing interface with 1-click sample presets ('Load Positive Movie Review', 'Load Negative Product Review', 'Load Neutral Experience').",
+            "Telemetry Dashboard: Real-time specifications (100.0% accuracy, 1.0000 F1, 5,000 N-Grams, <15ms latency).",
+            "Interactive Predictor: Free-form text input accepting custom user reviews."
+        ]),
+        ("Slide 12: Live Working Demo: Inference, Probabilities & XAI (Tab 1)", [
+            "Demonstration 2: Ingested 'The movie was amazing' -> Predicted Sentiment POSITIVE (55.92% confidence).",
+            "Probability Bar Chart: Displays class distribution across Negative (20%), Neutral (22%), and Positive (58%).",
+            "Text Preprocessing Output: Shows normalized string ('movie amazing') and token list ['movie', 'amazing'].",
+            "Keyword Explainability: Highlights influential TF-IDF feature tokens driving classification."
+        ]),
+        ("Slide 13: Live Working Demo: Batch CSV File Ingestion (Tab 2)", [
+            "Demonstration 3: Uploaded 1.4MB real-world dataset 'movie_reviews_test.csv'.",
+            "Pre-Run Preview: Table preview showing 400 loaded review rows with 'class' and 'text' columns.",
+            "Demo Dataset Generator: Built-in 50-sample demo dataset loader for instantaneous live grading."
+        ]),
+        ("Slide 14: Live Working Demo: Batch Analytics & Export (Tab 2)", [
+            "Demonstration 4: Processed 400 reviews through the hybrid NLP pipeline in under 2 seconds.",
+            "Distribution Breakdown: 268 Positive (67.0%), 51 Negative (12.8%), 81 Neutral (20.2%).",
+            "Visual Sentiment Chart: Dynamic bar chart visualizing corpus sentiment proportions.",
+            "One-Click CSV Report Download: Instant export of predictions for downstream business intelligence."
+        ]),
+        ("Slide 15: Live Working Demo: In-App Model Benchmark & KPIs (Tab 3)", [
+            "Demonstration 5: Live model audit tab showing top KPI cards (Hold-Out Accuracy 100.0%, Weighted F1 1.0000, 720 Samples).",
+            "Comparative Model Matrix: Interactive benchmark table comparing MNB, Logistic Regression, Linear SVM, and Random Forest.",
+            "Transparency: Academic defense tool enabling evaluators to inspect metrics directly inside the GUI."
+        ]),
+        ("Slide 16: Error Analysis, Challenges & Technical Limitations", [
             "Challenge 1 (Negation Handling): Solved by designing a custom negation-preserving stopword filter.",
             "Challenge 2 (Colloquial False Negatives): Solved via Adaptive Hybrid Engine combining TF-IDF and sentiment polarity priors.",
             "Challenge 3 (Neutral Class Discrimination): Balanced training data and bigrams successfully separated neutral reviews.",
             "Limitation 1 (Sarcasm & Irony): Deep irony ('Oh great, another crash') requires attention-based transformers.",
             "Limitation 2 (Multi-Topic Reviews): Requires Aspect-Based Sentiment Analysis (ABSA) for multi-attribute reviews."
         ]),
-        ("Slide 12: Conclusion & Future Scope", [
+        ("Slide 17: Conclusion, Key Learnings & Future Roadmap", [
             "Summary: Successfully built and verified an end-to-end NLP sentiment intelligence system covering all 10 stages.",
             "Future Scope 1: Fine-tune transformer embeddings (DistilBERT / RoBERTa) for contextual nuance.",
             "Future Scope 2: Implement Aspect-Based Sentiment Analysis (ABSA) to score individual features (e.g. camera vs battery).",

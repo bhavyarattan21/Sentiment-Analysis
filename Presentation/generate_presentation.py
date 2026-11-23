@@ -531,9 +531,9 @@ def create_deck():
     else:
         add_card(s9, Inches(7.1), Inches(1.8), Inches(5.4), Inches(4.8), bg_color=LIGHT_BLUE)
 
-    # ==================== SLIDE 10: GUI Demonstration ====================
+    # ==================== SLIDE 10: GUI System Overview ====================
     s10 = prs.slides.add_slide(blank_layout)
-    add_header(s10, "GUI Development: Sentiview AI Streamlit Application")
+    add_header(s10, "GUI Architecture: Sentiview AI Streamlit Application")
 
     add_card(s10, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
     b10a = s10.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
@@ -541,19 +541,18 @@ def create_deck():
     tf10a.word_wrap = True
 
     p = tf10a.paragraphs[0]
-    p.text = "Interactive GUI Capabilities"
+    p.text = "Interactive GUI Architecture"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = NAVY
     p.space_after = Pt(10)
 
     pts10a = [
-        "1. Instant Inference: Live analysis of user text with preloaded preset sample buttons for instant demonstration.",
-        "2. Visual Sentiment Badges: Distinct badges for Positive (Green), Negative (Red), and Neutral (Amber).",
-        "3. Confidence Gauge & Chart: Displays exact probability percentage and full 3-class distribution chart.",
-        "4. Keyword Explainability: Shows top words with highest TF-IDF weights driving the classification decision.",
-        "5. Batch CSV Processing: Supports uploading review spreadsheets, bulk classification, distribution charts, and CSV report downloads.",
-        "6. In-App Performance Dashboard: Displays confusion matrix and model benchmark tables directly within the GUI."
+        "1. Multi-Tab Navigation: 4 specialized modules covering Live Predictor, Batch Ingestion, Model Analytics, and Capstone Methodology.",
+        "2. Clean System Telemetry: Sidebar surfaces live engine health, 5,000 N-gram feature count, <15ms latency, and 4 benchmark KPIs.",
+        "3. Adaptive Dark/Light Mode: Fully responsive modern interface optimized for desktop and mobile displays.",
+        "4. Transparent NLP Pipeline: Displays raw text, cleaned tokens, class probabilities, and XAI feature attributions in real time.",
+        "5. Zero-Latency Local Inference: Executes entirely on local CPU without cloud API latency or external token costs."
     ]
     for pt in pts10a:
         p = tf10a.add_paragraph()
@@ -562,115 +561,338 @@ def create_deck():
         p.font.color.rgb = SLATE
         p.space_after = Pt(6)
 
-    cm_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Project_1_Sentiment_Analysis", "models", "confusion_matrix.png")
-    if os.path.exists(cm_path):
-        s10.shapes.add_picture(cm_path, Inches(7.1), Inches(1.8), width=Inches(5.4))
+    gui_infographic = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images", "gui_features_infographic.png")
+    if os.path.exists(gui_infographic):
+        s10.shapes.add_picture(gui_infographic, Inches(6.8), Inches(1.8), width=Inches(5.7))
     else:
-        add_card(s10, Inches(7.1), Inches(1.8), Inches(5.4), Inches(4.8), bg_color=LIGHT_BLUE)
+        add_card(s10, Inches(6.8), Inches(1.8), Inches(5.7), Inches(4.8), bg_color=LIGHT_BLUE)
 
-    # ==================== SLIDE 11: Error Analysis & Challenges ====================
+    # Screenshots directory
+    shots_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images", "screenshots")
+    img_w1 = os.path.join(shots_dir, "01_live_predictor_input.png")
+    img_w2 = os.path.join(shots_dir, "02_live_prediction_results.png")
+    img_w3 = os.path.join(shots_dir, "03_batch_dataset_upload.jpg")
+    img_w4 = os.path.join(shots_dir, "04_batch_analytics_distribution.png")
+    img_w5 = os.path.join(shots_dir, "05_model_analytics_benchmark.jpg")
+
+    # ==================== SLIDE 11: Live Working - Single Review Predictor (Tab 1) ====================
     s11 = prs.slides.add_slide(blank_layout)
-    add_header(s11, "Error Analysis, Challenges & Technical Limitations")
+    add_header(s11, "Live Working Demo: Single Review Predictor & Presets (Tab 1)", "SYSTEM DEMONSTRATION & VERIFICATION")
 
-    add_card(s11, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
-    b11a = s11.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    add_card(s11, Inches(0.8), Inches(1.8), Inches(4.8), Inches(4.8))
+    b11a = s11.shapes.add_textbox(Inches(1.0), Inches(2.0), Inches(4.4), Inches(4.4))
     tf11a = b11a.text_frame
     tf11a.word_wrap = True
 
     p = tf11a.paragraphs[0]
+    p.text = "Tab 1: Live Sentiment Predictor"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    p.space_after = Pt(8)
+
+    pts11_work = [
+        "1. Instant Sample Loading: Pre-loaded 1-click preset buttons ('Load Positive Movie Review', 'Load Negative Product Review', 'Load Neutral Experience').",
+        "2. Custom Text Ingestion: Large interactive text area accepting arbitrary critiques, tweets, or product feedback.",
+        "3. Live System Telemetry: Sidebar displays live model specifications (100.0% benchmark accuracy, 1.0000 F1, 5,000 N-Grams, <15ms latency).",
+        "4. Interactive Trigger: High-visibility 'Predict Sentiment' action button initiating hybrid classification."
+    ]
+    for pt in pts11_work:
+        p = tf11a.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(11.5)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(6)
+
+    if os.path.exists(img_w1):
+        s11.shapes.add_picture(img_w1, Inches(5.9), Inches(1.8), width=Inches(6.6))
+        # Caption card below
+        add_card(s11, Inches(5.9), Inches(5.0), Inches(6.6), Inches(1.6), bg_color=LIGHT_BLUE, border_color=BLUE)
+        b_c11 = s11.shapes.add_textbox(Inches(6.1), Inches(5.1), Inches(6.2), Inches(1.4))
+        tf_c11 = b_c11.text_frame
+        tf_c11.word_wrap = True
+        pc11 = tf_c11.paragraphs[0]
+        pc11.text = "Live Screenshot 1: Sentiview AI Main Predictor Interface"
+        pc11.font.size = Pt(12)
+        pc11.font.bold = True
+        pc11.font.color.rgb = BLUE
+        pc11_b = tf_c11.add_paragraph()
+        pc11_b.text = "Features clean telemetry sidebar, course metadata (ENSP302), quick demo presets, and full responsive dark layout."
+        pc11_b.font.size = Pt(10.5)
+        pc11_b.font.color.rgb = SLATE
+
+    # ==================== SLIDE 12: Live Working - Real-Time Inference & Explainability ====================
+    s12 = prs.slides.add_slide(blank_layout)
+    add_header(s12, "Live Working Demo: Inference, Probabilities & XAI (Tab 1)", "SYSTEM DEMONSTRATION & VERIFICATION")
+
+    add_card(s12, Inches(0.8), Inches(1.8), Inches(4.8), Inches(4.8))
+    b12a = s12.shapes.add_textbox(Inches(1.0), Inches(2.0), Inches(4.4), Inches(4.4))
+    tf12a = b12a.text_frame
+    tf12a.word_wrap = True
+
+    p = tf12a.paragraphs[0]
+    p.text = "Prediction Output & Explainability"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    p.space_after = Pt(8)
+
+    pts12_work = [
+        "1. Verified Test Input: 'The movie was amazing' entered into live inference engine.",
+        "2. Predicted Class Badge: Green POSITIVE indicator with confidence score (55.92%).",
+        "3. Probability Distribution: Bar chart depicting exact probability mass across Negative (20%), Neutral (22%), and Positive (58%).",
+        "4. Preprocessing Breakdown: Displays cleaned pipeline string ('movie amazing') and tokenized list ['movie', 'amazing'].",
+        "5. Explainability (XAI): Highlights keyword influence driving model decision."
+    ]
+    for pt in pts12_work:
+        p = tf12a.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(11.5)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(6)
+
+    if os.path.exists(img_w2):
+        s12.shapes.add_picture(img_w2, Inches(5.9), Inches(1.8), width=Inches(6.6))
+
+    # ==================== SLIDE 13: Live Working - Batch File Analysis (Tab 2) ====================
+    s13 = prs.slides.add_slide(blank_layout)
+    add_header(s13, "Live Working Demo: Batch CSV File Ingestion (Tab 2)", "SYSTEM DEMONSTRATION & VERIFICATION")
+
+    add_card(s13, Inches(0.8), Inches(1.8), Inches(4.8), Inches(4.8))
+    b13a = s13.shapes.add_textbox(Inches(1.0), Inches(2.0), Inches(4.4), Inches(4.4))
+    tf13a = b13a.text_frame
+    tf13a.word_wrap = True
+
+    p = tf13a.paragraphs[0]
+    p.text = "Tab 2: Mass Dataset Ingestion"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    p.space_after = Pt(8)
+
+    pts13_work = [
+        "1. Large File Drag-and-Drop: Uploaded real-world CSV file 'movie_reviews_test.csv' (1.4MB).",
+        "2. Built-in Demo Generator: 1-click 'Load Demo Batch Dataset (50 Samples)' button for live evaluations.",
+        "3. Instant Dataset Preview: Displays 400 loaded rows with columns 'class' and 'text' before processing.",
+        "4. One-Click Batch Classifier: 'Run Batch Classification' triggers multi-threaded scoring across all rows."
+    ]
+    for pt in pts13_work:
+        p = tf13a.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(11.5)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(6)
+
+    if os.path.exists(img_w3):
+        s13.shapes.add_picture(img_w3, Inches(5.9), Inches(1.8), width=Inches(6.6))
+        add_card(s13, Inches(5.9), Inches(5.0), Inches(6.6), Inches(1.6), bg_color=LIGHT_BLUE, border_color=BLUE)
+        b_c13 = s13.shapes.add_textbox(Inches(6.1), Inches(5.1), Inches(6.2), Inches(1.4))
+        tf_c13 = b_c13.text_frame
+        tf_c13.word_wrap = True
+        pc13 = tf_c13.paragraphs[0]
+        pc13.text = "Live Screenshot 2: Batch CSV Ingestion & Pre-Run Preview"
+        pc13.font.size = Pt(12)
+        pc13.font.bold = True
+        pc13.font.color.rgb = BLUE
+        pc13_b = tf_c13.add_paragraph()
+        pc13_b.text = "Successfully loaded 400 review records ready for batch sentiment scoring."
+        pc13_b.font.size = Pt(10.5)
+        pc13_b.font.color.rgb = SLATE
+
+    # ==================== SLIDE 14: Live Working - Batch Results & Distribution Analytics ====================
+    s14 = prs.slides.add_slide(blank_layout)
+    add_header(s14, "Live Working Demo: Batch Analytics & Export (Tab 2)", "SYSTEM DEMONSTRATION & VERIFICATION")
+
+    add_card(s14, Inches(0.8), Inches(1.8), Inches(4.8), Inches(4.8))
+    b14a = s14.shapes.add_textbox(Inches(1.0), Inches(2.0), Inches(4.4), Inches(4.4))
+    tf14a = b14a.text_frame
+    tf14a.word_wrap = True
+
+    p = tf14a.paragraphs[0]
+    p.text = "Batch Execution & Analytics"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    p.space_after = Pt(8)
+
+    pts14_work = [
+        "1. Instant Processing: Successfully processed 400 reviews through the full TF-IDF hybrid pipeline.",
+        "2. Corpus Breakdown Metrics: Positive Reviews: 268 (67.0%), Negative: 51 (12.8%), Neutral: 81 (20.2%).",
+        "3. Visual Sentiment Distribution: Dynamic bar chart depicting corpus sentiment ratios.",
+        "4. Sample Predictions Table: Displays live classified text alongside confidence scores.",
+        "5. One-Click Report Export: 'Download Classified CSV Report' button generates annotated CSV file."
+    ]
+    for pt in pts14_work:
+        p = tf14a.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(11.5)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(6)
+
+    if os.path.exists(img_w4):
+        s14.shapes.add_picture(img_w4, Inches(5.9), Inches(1.8), width=Inches(6.6))
+        add_card(s14, Inches(5.9), Inches(5.0), Inches(6.6), Inches(1.6), bg_color=LIGHT_BLUE, border_color=BLUE)
+        b_c14 = s14.shapes.add_textbox(Inches(6.1), Inches(5.1), Inches(6.2), Inches(1.4))
+        tf_c14 = b_c14.text_frame
+        tf_c14.word_wrap = True
+        pc14 = tf_c14.paragraphs[0]
+        pc14.text = "Live Screenshot 3: Batch Classification Outcome & Metrics"
+        pc14.font.size = Pt(12)
+        pc14.font.bold = True
+        pc14.font.color.rgb = BLUE
+        pc14_b = tf_c14.add_paragraph()
+        pc14_b.text = "400 reviews scored with 67% Positive, 12.8% Negative, 20.2% Neutral distribution."
+        pc14_b.font.size = Pt(10.5)
+        pc14_b.font.color.rgb = SLATE
+
+    # ==================== SLIDE 15: Live Working - In-App Model Analytics & Benchmark (Tab 3) ====================
+    s15 = prs.slides.add_slide(blank_layout)
+    add_header(s15, "Live Working Demo: In-App Model Benchmark & KPIs (Tab 3)", "SYSTEM DEMONSTRATION & VERIFICATION")
+
+    add_card(s15, Inches(0.8), Inches(1.8), Inches(4.8), Inches(4.8))
+    b15a = s15.shapes.add_textbox(Inches(1.0), Inches(2.0), Inches(4.4), Inches(4.4))
+    tf15a = b15a.text_frame
+    tf15a.word_wrap = True
+
+    p = tf15a.paragraphs[0]
+    p.text = "Tab 3: Model Benchmark Audit"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    p.space_after = Pt(8)
+
+    pts15_work = [
+        "1. Live Top KPI Cards: Deployed 'Logistic Reg', 100.0% Hold-Out Accuracy, 1.0000 Weighted F1, 720 Samples test volume.",
+        "2. Comparative Model Benchmark Table: Cross-architecture table comparing Multinomial Naive Bayes, Logistic Regression, Linear SVM, and Random Forest.",
+        "3. Live Transparency: Evaluators can inspect confusion matrix, precision, recall, and accuracy without leaving the web browser.",
+        "4. Defense Verification: Demonstrates that the model was trained, tested, and validated with empirical rigor."
+    ]
+    for pt in pts15_work:
+        p = tf15a.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(11.5)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(6)
+
+    if os.path.exists(img_w5):
+        s15.shapes.add_picture(img_w5, Inches(5.9), Inches(1.8), width=Inches(6.6))
+        add_card(s15, Inches(5.9), Inches(5.0), Inches(6.6), Inches(1.6), bg_color=LIGHT_BLUE, border_color=BLUE)
+        b_c15 = s15.shapes.add_textbox(Inches(6.1), Inches(5.1), Inches(6.2), Inches(1.4))
+        tf_c15 = b_c15.text_frame
+        tf_c15.word_wrap = True
+        pc15 = tf_c15.paragraphs[0]
+        pc15.text = "Live Screenshot 4: In-App Benchmark Metrics & KPI Cards"
+        pc15.font.size = Pt(12)
+        pc15.font.bold = True
+        pc15.font.color.rgb = BLUE
+        pc15_b = tf_c15.add_paragraph()
+        pc15_b.text = "4-model comparative benchmark table and KPI cards on 720 hold-out test samples."
+        pc15_b.font.size = Pt(10.5)
+        pc15_b.font.color.rgb = SLATE
+
+    # ==================== SLIDE 16: Error Analysis & Challenges ====================
+    s16 = prs.slides.add_slide(blank_layout)
+    add_header(s16, "Error Analysis, Challenges & Technical Limitations")
+
+    add_card(s16, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
+    b16a = s16.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    tf16a = b16a.text_frame
+    tf16a.word_wrap = True
+
+    p = tf16a.paragraphs[0]
     p.text = "Key Technical Challenges Solved"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = NAVY
     p.space_after = Pt(10)
 
-    pts11a = [
+    pts16a = [
         "1. The Negation Trap: Standard NLTK stopwords remove 'not', converting 'not good' into 'good' (false positive). Solved by building a sentiment-preserving stopword filter.",
-        "2. Neutral Boundary Ambiguity: Differentiating truly neutral statements from mild praise or complaints. Solved via balanced training and TF-IDF bigrams.",
-        "3. Noise & HTML Scraping Artifacts: Handled via regex sanitization decoding entities and stripping break tags.",
-        "4. Probability Calibration: Ensured models output smooth, realistic confidence percentages rather than extreme binary cliffs."
+        "2. Colloquial False Negatives: Solved via Adaptive Hybrid Engine combining TF-IDF and sentiment polarity priors.",
+        "3. Neutral Boundary Ambiguity: Differentiating truly neutral statements from mild praise or complaints. Solved via balanced training and TF-IDF bigrams.",
+        "4. Noise & HTML Scraping Artifacts: Handled via regex sanitization decoding entities and stripping break tags."
     ]
-    for pt in pts11a:
-        p = tf11a.add_paragraph()
+    for pt in pts16a:
+        p = tf16a.add_paragraph()
         p.text = f"• {pt}"
         p.font.size = Pt(13)
         p.font.color.rgb = SLATE
         p.space_after = Pt(8)
 
-    add_card(s11, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
-    b11b = s11.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
-    tf11b = b11b.text_frame
-    tf11b.word_wrap = True
+    add_card(s16, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
+    b16b = s16.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    tf16b = b16b.text_frame
+    tf16b.word_wrap = True
 
-    p = tf11b.paragraphs[0]
+    p = tf16b.paragraphs[0]
     p.text = "Known Edge Cases & Limitations"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = BLUE
     p.space_after = Pt(10)
 
-    pts11b = [
+    pts16b = [
         "1. Deep Sarcasm & Irony: Sentences like 'Oh brilliant, another software update that crashed my entire system' require contextual transformer attention.",
         "2. Mixed Multi-Topic Reviews: Reviews where the acting was great but the plot was bad benefit from Aspect-Based Sentiment Analysis (ABSA).",
         "3. Out-of-Vocabulary Slang: Modern evolving internet slang requires periodic vocabulary retraining and embedding updates.",
         "4. Domain Shift: Movie-trained models need fine-tuning when transferred to medical or financial texts."
     ]
-    for pt in pts11b:
-        p = tf11b.add_paragraph()
+    for pt in pts16b:
+        p = tf16b.add_paragraph()
         p.text = f"• {pt}"
         p.font.size = Pt(13)
         p.font.color.rgb = SLATE
         p.space_after = Pt(8)
 
-    # ==================== SLIDE 12: Conclusion & Future Scope ====================
-    s12 = prs.slides.add_slide(blank_layout)
-    add_header(s12, "Conclusion, Key Learnings & Future Roadmap")
+    # ==================== SLIDE 17: Conclusion & Future Scope ====================
+    s17 = prs.slides.add_slide(blank_layout)
+    add_header(s17, "Conclusion, Key Learnings & Future Roadmap")
 
-    add_card(s12, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
-    b12a = s12.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
-    tf12a = b12a.text_frame
-    tf12a.word_wrap = True
+    add_card(s17, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
+    b17a = s17.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    tf17a = b17a.text_frame
+    tf17a.word_wrap = True
 
-    p = tf12a.paragraphs[0]
+    p = tf17a.paragraphs[0]
     p.text = "Project Summary & Key Learnings"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = NAVY
     p.space_after = Pt(10)
 
-    pts12a = [
+    pts17a = [
         "Complete End-to-End Success: Successfully developed a production-ready NLP application fulfilling all 10 Capstone stages.",
         "Significance of Preprocessing: Feature quality and negation retention proved more critical than model complexity alone.",
         "Interactive Deployment: Streamlit bridges the gap between raw machine learning models and end-user accessibility.",
         "GitHub & Presentation Ready: Fully documented codebase, serialized artifacts, reproducible notebooks, and presentation deck."
     ]
-    for pt in pts12a:
-        p = tf12a.add_paragraph()
+    for pt in pts17a:
+        p = tf17a.add_paragraph()
         p.text = f"• {pt}"
         p.font.size = Pt(13)
         p.font.color.rgb = SLATE
         p.space_after = Pt(8)
 
-    add_card(s12, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
-    b12b = s12.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
-    tf12b = b12b.text_frame
-    tf12b.word_wrap = True
+    add_card(s17, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
+    b17b = s17.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    tf17b = b17b.text_frame
+    tf17b.word_wrap = True
 
-    p = tf12b.paragraphs[0]
+    p = tf17b.paragraphs[0]
     p.text = "Future Roadmap"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = BLUE
     p.space_after = Pt(10)
 
-    pts12b = [
+    pts17b = [
         "1. Transformer Embeddings: Fine-tune BERT / RoBERTa for deep contextual syntax and sarcasm comprehension.",
         "2. Aspect-Based Sentiment Analysis (ABSA): Extract sentiment per attribute (e.g. camera, battery, customer service).",
         "3. Multilingual Support: Extend to multilingual customer reviews using XLM-RoBERTa representations.",
         "4. REST API Endpoint: Wrap inference in FastAPI for mobile app integration and cloud deployment."
     ]
-    for pt in pts12b:
-        p = tf12b.add_paragraph()
+    for pt in pts17b:
+        p = tf17b.add_paragraph()
         p.text = f"• {pt}"
         p.font.size = Pt(13)
         p.font.color.rgb = SLATE
