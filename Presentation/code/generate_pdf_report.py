@@ -19,17 +19,27 @@ from reportlab.platypus import (
 )
 
 def build_pdf():
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    output_pdf = os.path.join(base_dir, "Presentation", "NLP_Capstone_Project_Visual_Dossier.pdf")
-    img_dir = os.path.join(base_dir, "Presentation", "images")
-    models_dir = os.path.join(base_dir, "Project_1_Sentiment_Analysis", "models")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    presentation_dir = os.path.dirname(script_dir)
+    root_dir = os.path.dirname(presentation_dir)
+    analysis_dir = os.path.join(presentation_dir, "analysis_images")
+    shots_dir = os.path.join(presentation_dir, "working_screenshots")
+    pres_folder = os.path.join(presentation_dir, "presentation")
+    os.makedirs(pres_folder, exist_ok=True)
+
+    output_pdf = os.path.join(pres_folder, "NLP_Capstone_Project_Visual_Dossier.pdf")
+    parent_pdf = os.path.join(presentation_dir, "NLP_Capstone_Project_Visual_Dossier.pdf")
 
     # Image paths
-    img_pipeline = os.path.join(img_dir, "pipeline_architecture.png")
-    img_eda = os.path.join(img_dir, "eda_distribution_analysis.png")
-    img_gui = os.path.join(img_dir, "gui_features_infographic.png")
-    img_comparison = os.path.join(models_dir, "model_comparison.png")
-    img_cm = os.path.join(models_dir, "confusion_matrix.png")
+    img_pipeline = os.path.join(analysis_dir, "pipeline_architecture.png")
+    img_eda = os.path.join(analysis_dir, "eda_distribution_analysis.png")
+    img_gui = os.path.join(analysis_dir, "gui_features_infographic.png")
+    img_comparison = os.path.join(analysis_dir, "model_comparison.png")
+    if not os.path.exists(img_comparison):
+        img_comparison = os.path.join(root_dir, "Project_1_Sentiment_Analysis", "models", "model_comparison.png")
+    img_cm = os.path.join(analysis_dir, "confusion_matrix.png")
+    if not os.path.exists(img_cm):
+        img_cm = os.path.join(root_dir, "Project_1_Sentiment_Analysis", "models", "confusion_matrix.png")
 
     doc = SimpleDocTemplate(
         output_pdf,
@@ -272,7 +282,6 @@ def build_pdf():
         story.append(Paragraph("Figure 5: Streamlit Web GUI Functional Architecture and Module Breakdown", caption_style))
 
     # Screenshots
-    shots_dir = os.path.join(img_dir, "screenshots")
     img_w1 = os.path.join(shots_dir, "01_live_predictor_input.png")
     img_w2 = os.path.join(shots_dir, "02_live_prediction_results.png")
     img_w3 = os.path.join(shots_dir, "03_batch_dataset_upload.jpg")
@@ -471,6 +480,12 @@ def build_pdf():
 
     doc.build(story)
     print(f"Comprehensive Visual Dossier PDF generated successfully at: {output_pdf}")
+    try:
+        import shutil
+        shutil.copy2(output_pdf, parent_pdf)
+        print(f"Parent copy saved successfully at: {parent_pdf}")
+    except Exception as e:
+        print(f"Parent copy note: {e}")
 
 if __name__ == "__main__":
     build_pdf()

@@ -12,7 +12,9 @@ import matplotlib.patches as patches
 import numpy as np
 import pandas as pd
 
-img_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
+script_dir = os.path.dirname(os.path.abspath(__file__))
+presentation_dir = os.path.dirname(script_dir)
+img_dir = os.path.join(presentation_dir, "analysis_images")
 os.makedirs(img_dir, exist_ok=True)
 
 # ----------------- 1. PIPELINE ARCHITECTURE DIAGRAM -----------------

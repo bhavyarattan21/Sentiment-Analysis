@@ -525,7 +525,17 @@ def create_deck():
     p_note.font.italic = True
     p_note.font.color.rgb = NAVY
 
-    chart_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Project_1_Sentiment_Analysis", "models", "model_comparison.png")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    presentation_dir = os.path.dirname(script_dir)
+    root_dir = os.path.dirname(presentation_dir)
+    analysis_dir = os.path.join(presentation_dir, "analysis_images")
+    shots_dir = os.path.join(presentation_dir, "working_screenshots")
+    pres_folder = os.path.join(presentation_dir, "presentation")
+    os.makedirs(pres_folder, exist_ok=True)
+
+    chart_path = os.path.join(analysis_dir, "model_comparison.png")
+    if not os.path.exists(chart_path):
+        chart_path = os.path.join(root_dir, "Project_1_Sentiment_Analysis", "models", "model_comparison.png")
     if os.path.exists(chart_path):
         s9.shapes.add_picture(chart_path, Inches(7.1), Inches(1.8), width=Inches(5.4))
     else:
@@ -561,14 +571,13 @@ def create_deck():
         p.font.color.rgb = SLATE
         p.space_after = Pt(6)
 
-    gui_infographic = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images", "gui_features_infographic.png")
+    gui_infographic = os.path.join(analysis_dir, "gui_features_infographic.png")
     if os.path.exists(gui_infographic):
         s10.shapes.add_picture(gui_infographic, Inches(6.8), Inches(1.8), width=Inches(5.7))
     else:
         add_card(s10, Inches(6.8), Inches(1.8), Inches(5.7), Inches(4.8), bg_color=LIGHT_BLUE)
 
-    # Screenshots directory
-    shots_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images", "screenshots")
+    # Screenshots
     img_w1 = os.path.join(shots_dir, "01_live_predictor_input.png")
     img_w2 = os.path.join(shots_dir, "02_live_prediction_results.png")
     img_w3 = os.path.join(shots_dir, "03_batch_dataset_upload.jpg")
@@ -898,29 +907,21 @@ def create_deck():
         p.font.color.rgb = SLATE
         p.space_after = Pt(8)
 
-    # Save presentation
-    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NLP_Capstone_Presentation.pptx")
-    alt_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NLP_Capstone_Presentation_Updated.pptx")
-    section_b_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NLP_Capstone_Presentation_SectionB.pptx")
-
-    # Always write fresh section B presentation
-    try:
-        prs.save(section_b_path)
-        print(f"Presentation with Section B saved at: {section_b_path}")
-    except Exception as e:
-        print(f"Could not save Section B path: {e}")
-
-    try:
-        prs.save(alt_path)
-        print(f"Updated PowerPoint Presentation saved at: {alt_path}")
-    except Exception as e:
-        print(f"[NOTE] '{alt_path}' is open/locked in PowerPoint.")
+    # Save presentation to presentation folder and parent Presentation folder
+    output_path = os.path.join(pres_folder, "NLP_Capstone_Presentation.pptx")
+    parent_output_path = os.path.join(presentation_dir, "NLP_Capstone_Presentation.pptx")
 
     try:
         prs.save(output_path)
-        print(f"PowerPoint Presentation generated successfully at: {output_path}")
+        print(f"PowerPoint Presentation saved successfully at: {output_path}")
+    except Exception as e:
+        print(f"Error saving to presentation folder: {e}")
+
+    try:
+        prs.save(parent_output_path)
+        print(f"PowerPoint Presentation saved successfully at: {parent_output_path}")
     except PermissionError:
-        print(f"[NOTE] '{output_path}' is currently open in PowerPoint (locked).")
+        print(f"[NOTE] '{parent_output_path}' is open in PowerPoint. Fresh copy saved in '{output_path}'.")
 
 if __name__ == "__main__":
     create_deck()
