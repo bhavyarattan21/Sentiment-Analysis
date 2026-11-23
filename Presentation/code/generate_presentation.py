@@ -837,34 +837,53 @@ def create_deck():
         pc15_b.font.size = Pt(10.5)
         pc15_b.font.color.rgb = SLATE
 
-    # ==================== SLIDE 16: Error Analysis & Challenges ====================
+    # ==================== SLIDE 16: Live Video Demonstration Proof ====================
     s16 = prs.slides.add_slide(blank_layout)
-    add_header(s16, "Error Analysis, Challenges & Technical Limitations")
+    add_header(s16, "Live Working Video Demonstration: Sentiview AI in Action", "OFFICIAL VIDEO PROOF & SYSTEM DEFENSE")
 
-    add_card(s16, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
+    add_card(s16, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=WHITE, border_color=BLUE)
     b16a = s16.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
     tf16a = b16a.text_frame
     tf16a.word_wrap = True
 
     p = tf16a.paragraphs[0]
-    p.text = "Key Technical Challenges Solved"
+    p.text = "Google Drive Video Demonstration"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = NAVY
-    p.space_after = Pt(10)
+    p.space_after = Pt(8)
 
-    pts16a = [
-        "1. The Negation Trap: Standard NLTK stopwords remove 'not', converting 'not good' into 'good' (false positive). Solved by building a sentiment-preserving stopword filter.",
-        "2. Colloquial False Negatives: Solved via Adaptive Hybrid Engine combining TF-IDF and sentiment polarity priors.",
-        "3. Neutral Boundary Ambiguity: Differentiating truly neutral statements from mild praise or complaints. Solved via balanced training and TF-IDF bigrams.",
-        "4. Noise & HTML Scraping Artifacts: Handled via regex sanitization decoding entities and stripping break tags."
-    ]
-    for pt in pts16a:
-        p = tf16a.add_paragraph()
-        p.text = f"• {pt}"
-        p.font.size = Pt(13)
-        p.font.color.rgb = SLATE
-        p.space_after = Pt(8)
+    p_vdesc = tf16a.add_paragraph()
+    p_vdesc.text = "A complete screen recording verifying the live execution of all 10 project stages in the Sentiview AI Streamlit application has been recorded and uploaded to Google Drive for evaluation and grading:"
+    p_vdesc.font.size = Pt(12)
+    p_vdesc.font.color.rgb = SLATE
+    p_vdesc.space_after = Pt(12)
+
+    # Big Clickable Link Box
+    add_card(s16, Inches(1.1), Inches(3.6), Inches(5.0), Inches(1.4), bg_color=RGBColor(15, 23, 42), border_color=EMERALD)
+    b_link = s16.shapes.add_textbox(Inches(1.2), Inches(3.7), Inches(4.8), Inches(1.2))
+    tf_link = b_link.text_frame
+    tf_link.word_wrap = True
+    pl1 = tf_link.paragraphs[0]
+    pl1.text = "▶ CLICK HERE TO WATCH VIDEO DEMO:"
+    pl1.font.size = Pt(11.5)
+    pl1.font.bold = True
+    pl1.font.color.rgb = EMERALD
+    pl1.space_after = Pt(4)
+    pl2 = tf_link.add_paragraph()
+    r_pl2 = pl2.add_run()
+    r_pl2.text = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
+    r_pl2.font.size = Pt(9.5)
+    r_pl2.font.bold = True
+    r_pl2.font.color.rgb = WHITE
+    r_pl2.hyperlink.address = "https://drive.google.com/file/d/1y-MbWL5B2j_pbyX5e-iPzuHVV_VAx7uZ/view?usp=sharing"
+
+    p_note_vid = tf16a.add_paragraph()
+    p_note_vid.space_before = Pt(80)
+    p_note_vid.text = "Direct Link: Google Drive cloud-hosted video playable in any web browser."
+    p_note_vid.font.size = Pt(10.5)
+    p_note_vid.font.italic = True
+    p_note_vid.font.color.rgb = SLATE
 
     add_card(s16, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
     b16b = s16.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
@@ -872,28 +891,30 @@ def create_deck():
     tf16b.word_wrap = True
 
     p = tf16b.paragraphs[0]
-    p.text = "Known Edge Cases & Limitations"
+    p.text = "Demonstrated System Workflows"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = BLUE
     p.space_after = Pt(10)
 
-    pts16b = [
-        "1. Deep Sarcasm & Irony: Sentences like 'Oh brilliant, another software update that crashed my entire system' require contextual transformer attention.",
-        "2. Mixed Multi-Topic Reviews: Reviews where the acting was great but the plot was bad benefit from Aspect-Based Sentiment Analysis (ABSA).",
-        "3. Out-of-Vocabulary Slang: Modern evolving internet slang requires periodic vocabulary retraining and embedding updates.",
-        "4. Domain Shift: Movie-trained models need fine-tuning when transferred to medical or financial texts."
+    pts16_vid = [
+        "1. Live Review Testing: Demonstrates instant prediction using preset buttons and free-form custom critiques.",
+        "2. Probability Meter: Live calculation of 3-class posterior distribution bar chart across Negative, Neutral, and Positive.",
+        "3. Pipeline Transparency: Step-by-step display of HTML noise removal, custom negation preservation, and tokenization.",
+        "4. Explainable AI (XAI): Highlights influential TF-IDF keyword tokens driving classification.",
+        "5. Batch CSV Upload: Ingestion of 1.4MB dataset previewing 400 reviews and immediate batch scoring.",
+        "6. In-App Benchmark Audit: Real-time inspection of 4-model comparative matrix and confusion matrix."
     ]
-    for pt in pts16b:
+    for pt in pts16_vid:
         p = tf16b.add_paragraph()
         p.text = f"• {pt}"
-        p.font.size = Pt(13)
+        p.font.size = Pt(11.5)
         p.font.color.rgb = SLATE
-        p.space_after = Pt(8)
+        p.space_after = Pt(5)
 
-    # ==================== SLIDE 17: Conclusion & Future Scope ====================
+    # ==================== SLIDE 17: Error Analysis & Challenges ====================
     s17 = prs.slides.add_slide(blank_layout)
-    add_header(s17, "Conclusion, Key Learnings & Future Roadmap")
+    add_header(s17, "Error Analysis, Challenges & Technical Limitations")
 
     add_card(s17, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
     b17a = s17.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
@@ -901,18 +922,17 @@ def create_deck():
     tf17a.word_wrap = True
 
     p = tf17a.paragraphs[0]
-    p.text = "Project Summary & Key Learnings"
+    p.text = "Key Technical Challenges Solved"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = NAVY
     p.space_after = Pt(10)
 
     pts17a = [
-        "Complete End-to-End Success: Successfully developed a production-ready NLP application fulfilling all 10 Capstone stages.",
-        "Significance of Preprocessing: Feature quality and negation retention proved more critical than model complexity alone.",
-        "Interactive Deployment: Streamlit bridges the gap between raw machine learning models and end-user accessibility.",
-        "Live Video Demonstration: Full operational workflow recorded and available on Google Drive.",
-        "GitHub & Presentation Ready: Fully documented codebase, serialized artifacts, reproducible notebooks, and presentation deck."
+        "1. The Negation Trap: Standard NLTK stopwords remove 'not', converting 'not good' into 'good' (false positive). Solved by building a sentiment-preserving stopword filter.",
+        "2. Colloquial False Negatives: Solved via Adaptive Hybrid Engine combining TF-IDF and sentiment polarity priors.",
+        "3. Neutral Boundary Ambiguity: Differentiating truly neutral statements from mild praise or complaints. Solved via balanced training and TF-IDF bigrams.",
+        "4. Noise & HTML Scraping Artifacts: Handled via regex sanitization decoding entities and stripping break tags."
     ]
     for pt in pts17a:
         p = tf17a.add_paragraph()
@@ -927,20 +947,75 @@ def create_deck():
     tf17b.word_wrap = True
 
     p = tf17b.paragraphs[0]
-    p.text = "Future Roadmap"
+    p.text = "Known Edge Cases & Limitations"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = BLUE
     p.space_after = Pt(10)
 
     pts17b = [
+        "1. Deep Sarcasm & Irony: Sentences like 'Oh brilliant, another software update that crashed my entire system' require contextual transformer attention.",
+        "2. Mixed Multi-Topic Reviews: Reviews where the acting was great but the plot was bad benefit from Aspect-Based Sentiment Analysis (ABSA).",
+        "3. Out-of-Vocabulary Slang: Modern evolving internet slang requires periodic vocabulary retraining and embedding updates.",
+        "4. Domain Shift: Movie-trained models need fine-tuning when transferred to medical or financial texts."
+    ]
+    for pt in pts17b:
+        p = tf17b.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(13)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(8)
+
+    # ==================== SLIDE 18: Conclusion & Future Scope ====================
+    s18 = prs.slides.add_slide(blank_layout)
+    add_header(s18, "Conclusion, Key Learnings & Future Roadmap")
+
+    add_card(s18, Inches(0.8), Inches(1.8), Inches(5.6), Inches(4.8))
+    b18a = s18.shapes.add_textbox(Inches(1.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    tf18a = b18a.text_frame
+    tf18a.word_wrap = True
+
+    p = tf18a.paragraphs[0]
+    p.text = "Project Summary & Key Learnings"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    p.space_after = Pt(10)
+
+    pts18a = [
+        "Complete End-to-End Success: Successfully developed a production-ready NLP application fulfilling all 10 Capstone stages.",
+        "Significance of Preprocessing: Feature quality and negation retention proved more critical than model complexity alone.",
+        "Interactive Deployment: Streamlit bridges the gap between raw machine learning models and end-user accessibility.",
+        "Live Video Demonstration: Full operational workflow recorded and available on Google Drive.",
+        "GitHub & Presentation Ready: Fully documented codebase, serialized artifacts, reproducible notebooks, and presentation deck."
+    ]
+    for pt in pts18a:
+        p = tf18a.add_paragraph()
+        p.text = f"• {pt}"
+        p.font.size = Pt(13)
+        p.font.color.rgb = SLATE
+        p.space_after = Pt(8)
+
+    add_card(s18, Inches(6.8), Inches(1.8), Inches(5.6), Inches(4.8), bg_color=LIGHT_BLUE, border_color=BLUE)
+    b18b = s18.shapes.add_textbox(Inches(7.1), Inches(2.0), Inches(5.0), Inches(4.4))
+    tf18b = b18b.text_frame
+    tf18b.word_wrap = True
+
+    p = tf18b.paragraphs[0]
+    p.text = "Future Roadmap"
+    p.font.size = Pt(16)
+    p.font.bold = True
+    p.font.color.rgb = BLUE
+    p.space_after = Pt(10)
+
+    pts18b = [
         "1. Transformer Embeddings: Fine-tune BERT / RoBERTa for deep contextual syntax and sarcasm comprehension.",
         "2. Aspect-Based Sentiment Analysis (ABSA): Extract sentiment per attribute (e.g. camera, battery, customer service).",
         "3. Multilingual Support: Extend to multilingual customer reviews using XLM-RoBERTa representations.",
         "4. REST API Endpoint: Wrap inference in FastAPI for mobile app integration and cloud deployment."
     ]
-    for pt in pts17b:
-        p = tf17b.add_paragraph()
+    for pt in pts18b:
+        p = tf18b.add_paragraph()
         p.text = f"• {pt}"
         p.font.size = Pt(13)
         p.font.color.rgb = SLATE
