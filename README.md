@@ -90,8 +90,25 @@ NLP  PROJECT/
 │   ├── requirements.txt                       # Project dependencies
 │   └── README.md                              # Sub-module documentation
 ├── Presentation/
-│   ├── generate_presentation.py               # Automated PPT generator script
-│   └── NLP_Capstone_Presentation.pptx         # Official 12-slide presentation deck
+│   ├── analysis_images/                       # Architectural diagrams & benchmark plots
+│   │   ├── pipeline_architecture.png          # 10-Stage NLP pipeline flowchart
+│   │   ├── eda_distribution_analysis.png      # Class balance & word length distributions
+│   │   ├── gui_features_infographic.png       # Streamlit UI architecture diagram
+│   │   ├── model_comparison.png               # Cross-model benchmark plot
+│   │   └── confusion_matrix.png               # Confusion matrix plot
+│   ├── working_screenshots/                   # Real application operational screenshots
+│   │   ├── 01_live_predictor_input.png        # Live Predictor UI with telemetry
+│   │   ├── 02_live_prediction_results.png     # Live inference outcome & XAI keywords
+│   │   ├── 03_batch_dataset_upload.jpg        # Batch CSV upload & 400-row preview
+│   │   ├── 04_batch_analytics_distribution.png # Batch analytics & sentiment distribution
+│   │   └── 05_model_analytics_benchmark.jpg   # In-app benchmark matrix & KPI cards
+│   ├── code/                                  # Build and report automation scripts
+│   │   ├── generate_presentation.py           # 17-slide PPT deck generator
+│   │   ├── generate_pdf_report.py             # Visual Dossier PDF report generator
+│   │   └── generate_visuals.py                # Visual asset generation script
+│   └── presentation/                          # Final compiled deliverables
+│       ├── NLP_Capstone_Presentation.pptx     # 17-slide widescreen presentation deck
+│       └── NLP_Capstone_Project_Visual_Dossier.pdf # Comprehensive 14-page visual dossier
 ├── requirements.txt                           # Root requirements
 └── README.md                                  # Global project documentation
 ```
@@ -123,9 +140,10 @@ cd Project_1_Sentiment_Analysis/notebooks
 jupyter notebook Sentiment_Analysis_Walkthrough.ipynb
 ```
 
-### 4. Regenerate PowerPoint Presentation
+### 4. Regenerate PowerPoint Presentation & PDF Dossier
 ```bash
-python Presentation/generate_presentation.py
+python Presentation/code/generate_presentation.py
+python Presentation/code/generate_pdf_report.py
 ```
 
 ---
