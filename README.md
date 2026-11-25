@@ -8,15 +8,6 @@
 
 ---
 
-## 👥 Project Group Members (Section B)
-| S.No | Student Name | Roll Number | Programme | Section |
-|:---:|---|:---:|---|:---:|
-| 1 | **Sachin** | `2401201001` | BCA (AI & Data Science) | B |
-| 2 | **Sagar Panwar** | `2401201002` | BCA (AI & Data Science) | B |
-| 3 | **Anurag Anand** | `2401201003` | BCA (AI & Data Science) | B |
-| 4 | **Bhavya Rattan** | `2401201004` | BCA (AI & Data Science) | B |
-| 5 | **Ved Prakash** | `2401201008` | BCA (AI & Data Science) | B |
-
 - **Course Title & Code:** Natural Language Processing (ENSP302)
 - **Faculty Mentor:** Mr. Kavish
 - **Model / Project Name:** `Sentiview AI`
